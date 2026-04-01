@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Nambah SKS by Ismawan</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2000&auto=format&fit=crop'); background-size: cover; background-position: center; background-attachment: fixed; display: flex; justify-content: center; padding: 40px 20px; margin: 0; }
+        .container { width: 100%; max-width: 500px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 30px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.8); }
+        h2 { text-align: center; color: #0f2c59; margin-bottom: 5px; font-weight: 800; text-transform: uppercase; }
+        .subtitle { text-align: center; color: #555; font-size: 14px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 18px; }
+        label.main-label { display: block; font-weight: 700; margin-bottom: 8px; color: #0f2c59; font-size: 14px; }
+        input[type="text"], input[type="tel"] { width: 100%; padding: 12px; border: 1.5px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 14px; transition: 0.3s; }
+        input[type="text"]:focus, input[type="tel"]:focus { border-color: #0f2c59; outline: none; }
+        
+        .matkul-list { background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1.5px solid #e0e0e0; }
+        .matkul-item { margin-bottom: 10px; display: flex; align-items: center; font-size: 14px; cursor: pointer; color: #333;}
+        .matkul-item input { margin-right: 12px; transform: scale(1.2); }
+        .total-box { margin-top: 15px; padding: 15px; background: #e8f5e9; color: #1b5e20; font-size: 20px; font-weight: 900; text-align: center; border-radius: 8px; border: 2px dashed #4caf50; }
+        
+        /* DESAIN METODE PEMBAYARAN ALA APP */
+        .payment-section { margin-top: 25px; border-top: 2px solid #eee; padding-top: 20px; }
+        .payment-methods { display: flex; gap: 10px; margin-bottom: 15px; }
+        .method-card { flex: 1; text-align: center; padding: 12px 5px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 13px; color: #555; transition: 0.3s; background: #fff; }
+        .method-card:hover { background: #f0f4f8; }
+        
+        /* Sembunyikan radio button asli */
+        .method-card input[type="radio"] { display: none; }
+        
+        /* Jika radio button dipilih, ubah warna labelnya */
+        .method-card input[type="radio"]:checked + span { color: #0f2c59; }
+        .method-card:has(input[type="radio"]:checked) { border-color: #0f2c59; background: #e8f0fe; box-shadow: 0 2px 8px rgba(15, 44, 89, 0.2); }
+
+        /* Kotak Detail Pembayaran yang muncul bergantian */
+        .payment-detail { display: none; background: #fff8e1; border: 1px solid #ffc107; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px; animation: fadeIn 0.4s; }
+        .payment-detail.active { display: block; }
+        .payment-detail img { max-width: 200px; border-radius: 8px; border: 2px solid #ddd; margin-top: 10px; }
+        .copy-text { background: #fff; padding: 10px; font-size: 18px; font-weight: bold; font-family: monospace; letter-spacing: 1px; border: 1px dashed #555; display: inline-block; margin: 10px 0; border-radius: 6px; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .checkbox-container { display: flex; align-items: flex-start; gap: 10px; background: #ffebee; padding: 12px; border-radius: 6px; border: 1px solid #ef9a9a; margin-bottom: 20px;}
+        .checkbox-container input { margin-top: 4px; transform: scale(1.2); }
+        .checkbox-container label { font-size: 13px; font-weight: 500; color: #b71c1c; line-height: 1.4; }
+
+        button { width: 100%; padding: 16px; background: #0f2c59; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #1a4685; }
+        button:disabled { background: #999; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Mentoring UAS</h2>
+    <div class="subtitle">📊 Akuntansi & Perpajakan</div>
+    
+    <form id="mentoringForm">
+        <div class="form-group">
+            <label class="main-label">👤 Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama" required>
+        </div>
+
+        <div class="form-group">
+            <label class="main-label">📱 Nomor WhatsApp</label>
+            <input type="tel" id="wa" name="wa" placeholder="Contoh: 081234567890" required>
+        </div>
+
+        <div class="form-group">
+            <label class="main-label">📚 Pilih Mata Kuliah:</label>
+            <div class="matkul-list">
+                <label class="matkul-item"><input type="checkbox" class="cb-matkul" value="Pengantar Akuntansi"> Pengantar Akuntansi</label>
+                <label class="matkul-item"><input type="checkbox" class="cb-matkul" value="Akuntansi Biaya"> Akuntansi Biaya</label>
+                <label class="matkul-item"><input type="checkbox" class="cb-matkul" value="Pajak Daerah"> Pajak Daerah Retribusi Daerah</label>
+                <label class="matkul-item"><input type="checkbox" class="cb-matkul" value="PPN"> Pajak Pertambahan Nilai</label>
+                <label class="matkul-item"><input type="checkbox" class="cb-matkul" value="Pemotongan PPh"> Pemotongan dan Pemungutan PPh</label>
+                <label class="matkul-item"><input type="checkbox" class="cb-matkul" value="Pajak Penghasilan"> Pajak Penghasilan</label>
+                <label class="matkul-item"><input type="checkbox" class="cb-matkul" value="KUP"> Ketentuan Umum Perpajakan (KUP)</label>
+            </div>
+        </div>
+
+        <div class="total-box" id="displayTotal">Total Tagihan: Rp 0</div>
+        
+        <div class="payment-section">
+            <label class="main-label">💳 Pilih Metode Pembayaran:</label>
+            <div class="payment-methods">
+                <label class="method-card">
+                    <input type="radio" name="metodeBayar" value="QRIS" required>
+                    <span>📱 QRIS<br>(All Payment)</span>
+                </label>
+                <label class="method-card">
+                    <input type="radio" name="metodeBayar" value="GOPAY">
+                    <span>🟢 GoPay<br>(E-Wallet)</span>
+                </label>
+                <label class="method-card">
+                    <input type="radio" name="metodeBayar" value="BRI">
+                    <span>🏦 BRI<br>(Transfer Bank)</span>
+                </label>
+            </div>
+
+            <div id="info-QRIS" class="payment-detail">
+                <b>Scan QRIS di bawah ini:</b><br>
+                <img src="https://drive.google.com/file/d/14N1sJveCb7_jmmQW9b5ggarBSr-mb8BB/view?usp=sharing" alt="QRIS Mentoring">
+                <p style="font-size:12px; color:#555;">Bisa scan dari BCA, Mandiri, Dana, Ovo, dll.</p>
+            </div>
+
+            <div id="info-GOPAY" class="payment-detail">
+                <b>Transfer ke Nomor GoPay:</b><br>
+                <span class="copy-text">0817-7526-9678</span><br>
+                <span>a.n <b>Ismawan</b></span>
+            </div>
+
+            <div id="info-BRI" class="payment-detail">
+                <b>Transfer ke Rekening BRI:</b><br>
+                <span class="copy-text">0580011046934500</span><br>
+                <span>a.n <b>Ismawan</b></span>
+            </div>
+
+            <div class="form-group">
+                <label class="main-label">📝 Atas Nama Pengirim</label>
+                <input type="text" id="namaPengirim" name="namaPengirim" placeholder="Nama di rekening/e-wallet yang dipakai bayar" required>
+            </div>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="janjiTransfer" required>
+                <label for="janjiTransfer">Saya menyatakan <b>TELAH MENTRANSFER</b> uang pendaftaran. Saya akan mengirimkan foto bukti transfer setelah menekan tombol di bawah.</label>
+            </div>
+        </div>
+        
+        <input type="hidden" name="matkul" id="matkulTerpilih">
+        <input type="hidden" name="totalHarga" id="totalHarga">
+
+        <button type="submit" id="btnSubmit">KONFIRMASI PEMBAYARAN</button>
+    </form>
+</div>
+
+<script>
+    const checkboxes = document.querySelectorAll('.cb-matkul');
+    const displayTotal = document.getElementById('displayTotal');
+    const inputMatkul = document.getElementById('matkulTerpilih');
+    const inputTotalHarga = document.getElementById('totalHarga');
+    
+    // === MASUKKAN URL GOOGLE APPS SCRIPT DI SINI ===
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyXIemo3t2FSS1CGHR3C8mcvURhiYUUhWjax2uFHgt4w73Nn1uIC8qGyeTwVBKX-g2J/exec';
+    const nomorWAAdmin = "6281775269678"; 
+
+    // Logika Hitung Harga
+    function hitungHarga() {
+        let jumlahPilih = 0;
+        let listMatkul = [];
+        checkboxes.forEach(cb => {
+            if (cb.checked) { jumlahPilih++; listMatkul.push(cb.value); }
+        });
+        let total = (jumlahPilih === 7) ? 50000 : jumlahPilih * 8000;
+        displayTotal.innerText = `Total Tagihan: Rp ${total.toLocaleString('id-ID')}`;
+        inputTotalHarga.value = total;
+        inputMatkul.value = listMatkul.join(', ');
+    }
+    checkboxes.forEach(cb => { cb.addEventListener('change', hitungHarga); });
+
+    // Logika Ganti Tab Metode Pembayaran
+    const radioMethods = document.querySelectorAll('input[name="metodeBayar"]');
+    const paymentDetails = document.querySelectorAll('.payment-detail');
+    
+    radioMethods.forEach(radio => {
+        radio.addEventListener('change', function() {
+            // Sembunyikan semua detail
+            paymentDetails.forEach(detail => detail.classList.remove('active'));
+            // Tampilkan yang dipilih
+            const targetId = 'info-' + this.value;
+            document.getElementById(targetId).classList.add('active');
+        });
+    });
+
+    // Proses Submit
+    const form = document.getElementById('mentoringForm');
+    const btnSubmit = document.getElementById('btnSubmit');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (inputTotalHarga.value == 0 || inputTotalHarga.value == "") {
+            alert("⚠️ Pilih minimal 1 mata kuliah dulu ya!");
+            return;
+        }
+
+        btnSubmit.innerText = 'MEMPROSES...';
+        btnSubmit.disabled = true;
+
+        const formData = new FormData(form);
+
+        fetch(scriptURL, { method: 'POST', body: formData })
+            .then(response => {
+                const nama = document.getElementById('nama').value;
+                const total = inputTotalHarga.value;
+                const matkul = inputMatkul.value;
+                const pengirim = document.getElementById('namaPengirim').value;
+                
+                // Ambil metode pembayaran yang dipilih
+                const metodeBayar = document.querySelector('input[name="metodeBayar"]:checked').value;
+
+                // Template WhatsApp
+                const pesanWA = `Halo Admin! Saya sudah bayar Mentoring UAS via *${metodeBayar}*.%0A%0A*Data Pendaftar:*%0A👤 Nama: ${nama}%0A📚 Matkul: ${matkul}%0A💰 Total: Rp ${parseInt(total).toLocaleString('id-ID')}%0A📝 Pengirim: ${pengirim}%0A%0ABerikut foto bukti transfernya.`;
+
+                alert('✅ Pendaftaran tercatat! Klik OK untuk mengirim foto struk ke WhatsApp.');
+                window.location.href = `https://wa.me/${nomorWAAdmin}?text=${pesanWA}`;
+                
+                form.reset();
+                paymentDetails.forEach(detail => detail.classList.remove('active')); // Tutup info pembayaran
+                hitungHarga(); 
+                btnSubmit.innerText = 'KONFIRMASI PEMBAYARAN';
+                btnSubmit.disabled = false;
+            })
+            .catch(error => {
+                alert('Terjadi kesalahan, silakan coba lagi.');
+                btnSubmit.innerText = 'KONFIRMASI PEMBAYARAN';
+                btnSubmit.disabled = false;
+            });
+    });
+</script>
+
+</body>
+</html>
